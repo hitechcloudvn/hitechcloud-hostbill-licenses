@@ -1,11 +1,18 @@
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Bản quyền phần mềm cho HostBill: Bán và quản lý Bản quyền phần mềm của HiTechCloud ngay trong HostBill"></p>
+
 # HiTechCloud Bản quyền phần mềm cho HostBill
 
-[English](README.md)
+[English](README.md) · **Tiếng Việt**
 
-Module Hosting HostBill `hitechcloud_licenses` kèm widget trang khách: bán lại dịch vụ **Bản quyền phần mềm** của
-HiTechCloud qua User API công khai của my.hitechcloud.vn. Cần plugin lõi
-[hitechcloud-hostbill-core](https://github.com/hitechcloudvn/hitechcloud-hostbill-core) (thông tin đăng nhập, HTTP client dùng SDK PHP
-chính thức, nhập sản phẩm, đồng bộ cron).
+Module Hosting HostBill `hitechcloud_licenses` kèm widget ở trang khách, dành cho đại lý HiTechCloud. Phạm vi gồm cPanel, DirectAdmin, Plesk, CloudLinux, Windows, LiteSpeed, Imunify, Veeam, VMware và các hãng khác, làm việc qua User API công khai của [my.hitechcloud.vn](https://my.hitechcloud.vn). Thông tin đăng nhập, HTTP client, nhập sản phẩm và đồng bộ cron nằm ở plugin lõi [hitechcloud-hostbill-core](https://github.com/hitechcloudvn/hitechcloud-hostbill-core), cần cài trước.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-hostbill-licenses-vi.pptx), [PDF](docs/presentation/hitechcloud-hostbill-licenses-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Module HostBill làm được gì: Đặt đơn tự động; Xem key khi cần; Trạng thái bản quyền; Gia hạn; Tạm ngưng rõ ràng; Thao tác được bảo vệ"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Kích hoạt tài khoản → Gửi đơn → Trả bằng số dư → Bản quyền có hiệu lực"></p>
 
 ## Ánh xạ hàm
 
@@ -28,7 +35,7 @@ Thao tác chỉ hiện khi `GET /service/{id}/methods` của dịch vụ đó c�
 
 | Khoá | Thao tác | Ai dùng | Route upstream |
 |---|---|---|---|
-| `license_key` | Hiện mã bản quyền | khách | `GET /service/@id/openproviderlicenses/key` or `GET /service/@id/licensing/details` |
+| `license_key` | Hiện mã bản quyền | khách | `GET /service/@id/openproviderlicenses/key` hoặc `GET /service/@id/licensing/details` |
 
 ## Cài đặt
 
@@ -45,12 +52,12 @@ Thao tác chỉ hiện khi `GET /service/{id}/methods` của dịch vụ đó c�
 | Option | Ý nghĩa |
 |---|---|
 | Upstream product ID | Mã sản phẩm HiTechCloud |
-| Billing cycle | `auto` = theo chu kỳ tài khoản, hoặc cố định chu kỳ upstream |
+| Upstream billing cycle | `auto` = theo chu kỳ tài khoản, hoặc cố định chu kỳ upstream |
 | On suspend | `local` hoặc `poweroff` (chỉ khi dịch vụ hỗ trợ) |
 | On terminate | `end` hoặc `immediate` |
-| Auto-pay upstream | Trả hoá đơn upstream bằng số dư |
+| Pay upstream invoices from credit | Trả hoá đơn upstream bằng số dư |
 | Client actions | Hiện thao tác cho khách |
-| Option map | `tên option HostBill = mã custom field upstream`, mỗi dòng một cặp |
+| Configurable option map | `biến option=mã custom field upstream`, các cặp cách nhau bằng `;` |
 
 ## Phát triển
 
@@ -60,3 +67,7 @@ rồi chạy `core/includes/modules/Other/hitechcloud_reseller/vendor/bin/phpuni
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
