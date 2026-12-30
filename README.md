@@ -1,11 +1,18 @@
-# HiTechCloud Software licences for HostBill
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Software Licenses for HostBill: Software Licenses from HiTechCloud, sold and managed inside HostBill"></p>
 
-[Tiếng Việt](README.vi.md)
+# HiTechCloud Software Licenses for HostBill
 
-HostBill Hosting module `hitechcloud_licenses` with a client area widget: resell HiTechCloud
-**Software licences** services through the public User API of my.hitechcloud.vn. Needs the core plugin
-[hitechcloud-hostbill-core](https://github.com/hitechcloudvn/hitechcloud-hostbill-core) (credentials, HTTP client on the official PHP
-SDK, product import, cron sync).
+**English** · [Tiếng Việt](README.vi.md)
+
+HostBill Hosting module `hitechcloud_licenses` with a client area widget, for HiTechCloud resellers. It covers cPanel, DirectAdmin, Plesk, CloudLinux, Windows, LiteSpeed, Imunify, Veeam, VMware and others, and works through the public User API of [my.hitechcloud.vn](https://my.hitechcloud.vn). Credentials, HTTP client, product import and cron sync come from the core plugin [hitechcloud-hostbill-core](https://github.com/hitechcloudvn/hitechcloud-hostbill-core), which must be installed first.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-hostbill-licenses-en.pptx), [PDF](docs/presentation/hitechcloud-hostbill-licenses-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the HostBill module does: Automatic ordering; License key on request; License status; Renewal; Clear suspension; Protected actions"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Account activated → Order sent → Credit payment → License active"></p>
 
 ## Function mapping
 
@@ -14,7 +21,7 @@ SDK, product import, cron sync).
 | Create | `POST /order/{product}` (cycle from the account, configured option map), invoice paid from your credit; the upstream service ID is stored in the account detail "HiTechCloud service ID". A retry after a failed payment pays the same invoice, never orders twice |
 | Suspend | The User API has no suspend for this service type: suspend is local only and the module says so in the service note. |
 | Unsuspend | Reverses what suspend did |
-| Terminate | `POST /service/{id}/cancel` — a cancellation request (end of period or immediate, product option "On terminate"), reported as a request |
+| Terminate | `POST /service/{id}/cancel`: a cancellation request (end of period or immediate, product option "On terminate"), reported as a request |
 | Renewal | `POST /service/{id}/renew`, paid from credit, when HostBill renews the account |
 | ChangePackage | Only if `GET /service/{id}/upgrade` offers the new product; otherwise a clear error |
 | testConnection | `GET /details` with the App connection token |
@@ -45,12 +52,12 @@ An action is shown only when `GET /service/{id}/methods` lists its route for tha
 | Option | Meaning |
 |---|---|
 | Upstream product ID | HiTechCloud product ID |
-| Billing cycle | `auto` = account cycle, or a fixed upstream cycle |
+| Upstream billing cycle | `auto` = account cycle, or a fixed upstream cycle |
 | On suspend | `local` or `poweroff` (only where the service supports it) |
 | On terminate | `end` or `immediate` |
-| Auto-pay upstream | Pay upstream invoices from your credit |
+| Pay upstream invoices from credit | Pay upstream invoices from your credit |
 | Client actions | Show the actions to the client |
-| Option map | `HostBill option name = upstream custom field ID`, one per line |
+| Configurable option map | `option variable=upstream custom field ID`, pairs separated by `;` |
 
 ## Development
 
@@ -60,3 +67,7 @@ then `core/includes/modules/Other/hitechcloud_reseller/vendor/bin/phpunit`.
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
